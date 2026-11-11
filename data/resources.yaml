@@ -13,6 +13,12 @@ items:
     url: https://night-shift-at-shackleton.netlify.app
     action: Play the game
 
+  - title: NAND to Kernel
+    kind: Game
+    description: Build a computer from NAND gates, then become the operating system that runs it.
+    url: https://nand-to-kernel.netlify.app/
+    action: Play the game
+
   - title: rcosmo
     kind: Software
     description: An R package for analysing and visualising spherical, HEALPix and cosmic microwave background data.

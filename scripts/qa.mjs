@@ -183,6 +183,10 @@ try {
         "Play the game: Night Shift at Shackleton",
         "https://night-shift-at-shackleton.netlify.app",
       ],
+      [
+        "Play the game: NAND to Kernel",
+        "https://nand-to-kernel.netlify.app/",
+      ],
       ["View the package: rcosmo", "https://github.com/frycast/rcosmo"],
     ]) {
       await expect(
