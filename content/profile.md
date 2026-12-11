@@ -1,16 +1,16 @@
 ---
 title: Danny Fryer, PhD
 role: Senior Data Scientist (Data Infrastructure) & Adjunct Lecturer
-bio: Raising the bar on quality and efficiency in Australian social research.
+bio: Making Australian social research faster, cleaner, and harder to break.
 organizations:
   - name: The Social Research Centre
     url: https://srcentre.com.au/
   - name: The University of Queensland
   - name: La Trobe University
 top_skills:
-  - Agentic AI Development
-  - Technical Leadership
-  - Cross-functional Collaborations
+  - AI-Assisted Engineering
+  - Data & Systems Architecture
+  - Bridging Stats, Ops & Engineering
 interests:
   - AI agents for developers
   - Stats/AI/ML

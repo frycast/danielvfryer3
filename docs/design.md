@@ -15,7 +15,7 @@ Locally hosted Manrope serves body text and navigation. Newsreader serves displa
 
 ## Theme modes
 
-Light, Dark, and Automatic are available in a compact header selector. Automatic is the default and follows system appearance, including changes while the page is open. Explicit choices are remembered across visits and applied before the page paints.
+The header selector offers Automatic, Light, Dark, and CRT Terminal. CRT Terminal uses green phosphor text, monochrome graphics, and static scanlines. Selecting it plays a tube-collapse and power-up sequence in browsers with view transitions. Reduced motion gives an immediate switch and a steady cursor. Automatic is the default and follows system appearance, including changes while the page is open. Explicit choices are remembered across visits and applied before the page paints.
 
 Dark mode keeps the same blue identity: slate-blue paper `#142336`, pale ink `#e4ebf5`, blue links `#a8bfff`, secondary surfaces `#1e334c`, muted text `#b1bfd1`, and primary buttons `#426ae1`. Research figures keep white backgrounds so plots remain readable. The layout and portrait stay unchanged. This extends the established design rather than adding a separate visual style.
 

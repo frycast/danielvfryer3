@@ -14,6 +14,20 @@ async function verifyThemes(page, width) {
   const picker = page.getByLabel("Color theme");
   await expect(picker).toHaveValue("automatic");
   const light = await background(page);
+  await expect(picker.locator("option")).toHaveText(["Automatic", "Light", "Dark", "CRT Terminal"]);
+  const reduced = width === 320;
+  await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+  await picker.selectOption("crt");
+  await expect(picker).toHaveValue("crt");
+  const phosphorBackground = "rgb(5, 17, 8)";
+  await expect.poll(() => background(page)).toBe(phosphorBackground);
+  await expect(page.locator(".brand-dot")).toHaveCSS("animation-name", reduced ? "none" : "cursor-blink");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    `CRT home overflows at ${width}`);
+  await page.reload();
+  await expect(picker).toHaveValue("crt");
+  assert.equal(await background(page), phosphorBackground);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await picker.selectOption("dark");
   await expect.poll(() => background(page)).not.toBe(light);
   const dark = await background(page);
