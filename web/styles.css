@@ -41,6 +41,8 @@
   font-display: swap;
 }
 :root {
+  --crt-font: ui-monospace, Consolas, "Courier New", monospace;
+  --crt-phosphor: #33ff33;
   --paper: light-dark(#f5f8fc, #142336);
   --ink: light-dark(#182e48, #e4ebf5);
   --blue: light-dark(#224bc3, #a8bfff);
@@ -66,7 +68,7 @@
   color-scheme: dark;
   --paper: #051108;
   --mist: #0b2110;
-  --ink: #33ff33;
+  --ink: var(--crt-phosphor);
   --slate: #83dc99;
   --blue: #00ff66;
   --line: #337d48;
@@ -74,7 +76,7 @@
   --button: #00ff66;
   --button-hover: #8aff9b;
   --selection: #205b34;
-  --sans: ui-monospace, Consolas, "Courier New", monospace;
+  --sans: var(--crt-font);
   --display: var(--sans);
 }
 [data-theme="crt"] body {
@@ -297,8 +299,106 @@ textarea {
 }
 .theme-control {
   flex-shrink: 0;
+  max-width: 100%;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+.crt-warning {
+  --lamp: #ff565e;
   display: flex;
   align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid #45484c;
+  border-radius: 5px;
+  box-shadow: inset 0 1px #545052, inset 0 -3px #080809;
+  background: linear-gradient(#323034, #19191b);
+  color: #ffdedc;
+  font: 700 12px/1.35 var(--sans);
+  cursor: pointer;
+}
+.crt-warning::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--lamp);
+  box-shadow: 0 0 7px var(--lamp);
+}
+.crt-warning:hover { border-color: var(--lamp); }
+.crt-warning:active { box-shadow: inset 0 2px 5px #000; }
+.restore-label, [data-theme="crt"] .warning-label { display: none; }
+[data-theme="crt"] .restore-label { display: inline; }
+[data-theme="crt"] .crt-warning {
+  --lamp: var(--blue);
+  border-color: var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.crt-countdown[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 5vw;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  color: light-dark(#bb1024, #ff4858);
+  text-align: center;
+  pointer-events: all;
+  touch-action: none;
+}
+.crt-countdown::backdrop {
+  background: rgb(96 8 18 / 8%);
+  pointer-events: all;
+}
+.crt-countdown p {
+  position: relative;
+  font: italic 500 clamp(39px, 10vw, 164px)/1.05 Newsreader, Georgia, serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  -webkit-text-stroke: 0.035em var(--paper);
+  paint-order: stroke fill;
+}
+.crt-countdown.vortex::before {
+  content: "";
+  position: absolute;
+  place-self: center;
+  width: min(86vmin, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at 61% 37%,
+    transparent 0 6%, currentColor 6.3% 6.8%, transparent 7.1% 10%);
+  mask-image: conic-gradient(transparent, #000 30%, transparent 55%, #000 78%, transparent);
+  opacity: 0.34;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crt-countdown.vortex::before { animation: vortex-draw 900ms ease-in both; }
+  .crt-countdown span { animation: type-character 1ms step-end backwards; }
+}
+@keyframes vortex-draw {
+  from { transform: scale(1.25) rotate(-40deg); opacity: 0; }
+  35% { opacity: 0.48; }
+  to { transform: scale(0.18) rotate(105deg); opacity: 0; }
+}
+@keyframes type-character {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 700px) {
+  .theme-control {
+    justify-items: start;
+  }
 }
 .theme-control select {
   min-height: 42px;

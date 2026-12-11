@@ -17,18 +17,45 @@ async function verifyThemes(page, width) {
   await expect(picker.locator("option")).toHaveText(["Automatic", "Light", "Dark", "CRT Terminal"]);
   const reduced = width === 320;
   await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
-  await picker.selectOption("crt");
+  const warning = page.getByRole("button", { name: "[ ⚠️ WARNING: Do not click here! ]", exact: true });
+  await expect(warning).toBeVisible();
+  if (width === 1440 || reduced) {
+    await warning.click();
+    const dialog = page.getByRole("dialog", { name: "CRT Terminal countdown" });
+    await expect(page.locator(".crt-warning")).toBeDisabled();
+    for (const text of ["OH-OH...", "NOW YOU'VE...", "DONE IT...", "3...", "2...", "1..."]) {
+      await expect.poll(() => dialog.getByRole("status").textContent(), {
+        intervals: [50],
+      }).toBe(text);
+      if (text === "DONE IT...") await expect(dialog).toHaveClass(/vortex/);
+      await expect(picker).toHaveValue("automatic");
+    }
+    await expect(dialog).toBeHidden();
+  } else {
+    await picker.selectOption("crt");
+  }
   await expect(picker).toHaveValue("crt");
   const phosphorBackground = "rgb(5, 17, 8)";
   await expect.poll(() => background(page)).toBe(phosphorBackground);
+  await expect(warning).toBeHidden();
   await expect(page.locator(".brand-dot")).toHaveCSS("animation-name", reduced ? "none" : "cursor-blink");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     `CRT home overflows at ${width}`);
   await page.reload();
   await expect(picker).toHaveValue("crt");
   assert.equal(await background(page), phosphorBackground);
+  const restore = page.getByRole("button", { name: "[ ⚠️ SYSTEM OVERLOAD: Click to restore! ]", exact: true });
+  await restore.click();
+  await expect(picker).toHaveValue("automatic");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await picker.selectOption("dark");
+  await picker.selectOption("crt");
+  await expect(restore).toBeVisible();
+  await page.reload();
+  await restore.click();
+  await expect(picker).toHaveValue("dark");
+  await expect(warning).toBeEnabled();
+  await expect(warning).toBeVisible();
   await expect.poll(() => background(page)).not.toBe(light);
   const dark = await background(page);
   await page.emulateMedia({ colorScheme: "light" });
