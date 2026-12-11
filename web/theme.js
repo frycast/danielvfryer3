@@ -16,9 +16,8 @@
     document.documentElement.dataset.theme = mode;
     document.querySelectorAll("[data-theme-select]").forEach((select) => {
       select.value = mode;
-      select.closest(".theme-control").querySelector(".crt-warning")
-        .setAttribute("aria-haspopup", mode === "crt" ? "false" : "dialog");
     });
+    document.querySelector(".crt-warning")?.setAttribute("aria-haspopup", mode === "crt" ? "false" : "dialog");
   };
   const save = (mode) => {
     apply(mode);
@@ -44,7 +43,8 @@
     document.querySelectorAll("[data-theme-select]").forEach((select) => {
       const control = select.closest(".theme-control");
       control.hidden = false;
-      const warning = control.querySelector(".crt-warning");
+      const warning = document.querySelector(".crt-warning");
+      warning.closest(".warning-row").hidden = false;
       const dialog = document.querySelector(".crt-countdown");
       const status = dialog.querySelector('[role="status"]');
       const beats = ["OH-OH...", "NOW YOU'VE...", "DONE IT...", "3...", "2...", "1..."];
@@ -61,11 +61,11 @@
         const nextBeat = async () => {
           if (index === beats.length) {
             dialog.close();
-            select.focus({ preventScroll: true });
             try {
               await chooseTheme("crt");
             } finally {
               warning.disabled = false;
+              warning.focus({ preventScroll: true });
             }
             return;
           }
