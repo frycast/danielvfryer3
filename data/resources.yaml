@@ -19,6 +19,12 @@ items:
     url: https://nand-to-kernel.netlify.app/
     action: Play the game
 
+  - title: Maxwell’s Equations
+    kind: Course
+    description: Explore electromagnetic fields and waves through interactive lessons, then build a solver to simulate how waves travel.
+    url: /maxwell-course.html
+    action: Start the course
+
   - title: rcosmo
     kind: Software
     description: An R package for analysing and visualising spherical, HEALPix and cosmic microwave background data.

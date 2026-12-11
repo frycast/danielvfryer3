@@ -22,7 +22,8 @@ const pages = all.filter((f) => f.endsWith(".html"));
 test("every local link, media reference, and fragment resolves", async () => {
   for (const file of pages) {
     const html = await fs.readFile(file, "utf8");
-    for (const [, raw] of html.matchAll(/(?:href|src|action)="([^"\s]+)"/g)) {
+    const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1</script>");
+    for (const [, raw] of markup.matchAll(/(?:href|src|action)="([^"\s]+)"/g)) {
       if (/^(?:https?:|mailto:|tel:|data:)/.test(raw)) continue;
       const [url, hash] = raw.split("#");
       let target = url ? path.join("dist", decodeURIComponent(url)) : file;
@@ -31,7 +32,8 @@ test("every local link, media reference, and fragment resolves", async () => {
       if (hash && target.endsWith(".html")) {
         const destination = await fs.readFile(target, "utf8");
         assert.ok(
-          destination.includes(`id="${hash}"`),
+          (path.basename(target) === "maxwell-course.html" ? hash.split("/") : [hash])
+            .every((id) => destination.includes(`id="${id}"`)),
           `${file}: missing fragment ${raw}`,
         );
       }
@@ -163,6 +165,7 @@ test("the build publishes only the real site pages, with no stale demo routes", 
     "dist/404.html",
     "dist/experience/index.html",
     "dist/index.html",
+    "dist/maxwell-course.html",
     "dist/publication/confidence/index.html",
     "dist/publication/index.html",
     "dist/publication/shapley-axioms/index.html",

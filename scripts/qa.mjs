@@ -187,6 +187,7 @@ try {
         "Play the game: NAND to Kernel",
         "https://nand-to-kernel.netlify.app/",
       ],
+      ["Start the course: Maxwell’s Equations", "/maxwell-course.html"],
       ["View the package: rcosmo", "https://github.com/frycast/rcosmo"],
     ]) {
       await expect(
