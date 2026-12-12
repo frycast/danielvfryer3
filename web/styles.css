@@ -408,6 +408,10 @@ textarea {
 }
 @media (prefers-reduced-motion: no-preference) {
   .page-surface[data-crt-beat="entrance"] { animation: crt-sync 450ms steps(1); }
+  .page-surface[data-crt-beat="panic"] .crt-warning {
+    transform-origin: bottom left;
+    animation: crt-button-buckle 650ms 250ms cubic-bezier(.55, 0, .9, .45) forwards;
+  }
   [data-crt-beat="entrance"] .crt-actor { animation: crt-enter 450ms ease-out both; }
   [data-crt-beat="entrance"] svg { animation: crt-tracking 220ms steps(1) 2; }
   [data-crt-beat="speech"] .crt-bubble { animation: crt-pop 90ms steps(3); transform-origin: bottom right; }
@@ -416,6 +420,14 @@ textarea {
   .page-surface[data-crt-beat="panic"]::after { animation: crt-bleed 550ms ease-out; }
 }
 @keyframes crt-enter { from { transform: translateX(105%); } }
+@keyframes crt-button-buckle {
+  0% { transform: none; }
+  28% { transform: rotate(2deg) skewX(-3deg); }
+  60% { transform: translateY(8px) rotate(6deg) skewX(-12deg) scaleY(.7); }
+  82% { transform: translateY(17px) skewX(-20deg) scale(.94, .08); }
+  91% { transform: translateY(14px) skewX(-14deg) scale(.94, .18); }
+  100% { transform: translateY(17px) skewX(-20deg) scale(.94, .08); }
+}
 @keyframes crt-tracking {
   25%, 70% { transform: translateX(-2px); filter: drop-shadow(-2px 0 #ed456a) drop-shadow(2px 0 #22d6cd); }
   40%, 85% { transform: translateX(1px); filter: none; }
