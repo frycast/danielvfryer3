@@ -17,20 +17,28 @@ async function verifyThemes(page, width) {
   await expect(picker.locator("option")).toHaveText(["Automatic", "Light", "Dark", "CRT Terminal"]);
   const reduced = width === 320;
   await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
-  const warning = page.getByRole("button", { name: "[ 🦖 Click here, I dare you ]", exact: true });
+  const warning = page.getByRole("button", { name: "[ 👾 Click here, I dare you ]", exact: true });
   await expect(warning).toBeVisible();
   if (width === 1440 || reduced) {
     await warning.click();
-    const dialog = page.getByRole("dialog", { name: "CRT Terminal countdown" });
+    const dialog = page.getByRole("dialog", { name: "CRT terminal startup" });
+    const surface = page.locator(".page-surface");
     await expect(page.locator(".crt-warning")).toBeDisabled();
-    for (const text of ["OH-OH...", "NOW YOU'VE...", "DONE IT...", "3...", "2...", "1..."]) {
-      await expect.poll(() => dialog.getByRole("status").textContent(), {
-        intervals: [50],
-      }).toBe(text);
-      if (text === "DONE IT...") await expect(dialog).toHaveClass(/vortex/);
-      await expect(picker).toHaveValue("automatic");
-    }
+    await expect(surface).toHaveAttribute("data-crt-beat", "entrance");
+    await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    await expect(warning).toBeEnabled();
+    await warning.click();
+    await page.locator(".crt-warning").evaluate(button => button.click());
+    await expect(surface).toHaveAttribute("data-crt-beat", "speech");
+    await expect(dialog.getByRole("status")).toHaveText("Oh no, what's happening?!");
+    await expect(surface.locator("h1")).toHaveCSS("font-family", /monospace/);
+    await expect(surface).toHaveAttribute("data-crt-beat", "panic");
+    await expect(dialog.locator(".crt-alarm")).toBeVisible();
+    await expect(surface).toHaveCSS("filter", /grayscale/);
+    await expect(picker).toHaveValue("automatic");
+    await expect(dialog).toBeHidden();
+    await expect(surface).not.toHaveAttribute("data-crt-beat", /.+/);
   } else {
     await picker.selectOption("crt");
   }

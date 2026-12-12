@@ -45,10 +45,24 @@
       control.hidden = false;
       const warning = document.querySelector(".crt-warning");
       warning.closest(".warning-row").hidden = false;
-      const dialog = document.querySelector(".crt-countdown");
-      const status = dialog.querySelector('[role="status"]');
-      const beats = ["OH-OH...", "NOW YOU'VE...", "DONE IT...", "3...", "2...", "1..."];
-      let timer;
+      const dialog = document.querySelector(".crt-scene");
+      const surface = document.querySelector(".page-surface");
+      let timers = [];
+      const setBeat = (beat) => {
+        surface.dataset.crtBeat = beat;
+        dialog.dataset.crtBeat = beat;
+      };
+      const clearScene = () => {
+        timers.forEach(clearTimeout);
+        timers = [];
+        delete surface.dataset.crtBeat;
+        delete dialog.dataset.crtBeat;
+        dialog.close();
+      };
+      const unlock = () => {
+        warning.disabled = false;
+        warning.focus({ preventScroll: true });
+      };
       warning.addEventListener("click", () => {
         if (warning.disabled) return;
         if (select.value === "crt") {
@@ -56,36 +70,25 @@
           return;
         }
         warning.disabled = true;
+        setBeat("entrance");
         dialog.showModal();
-        let index = 0;
-        const nextBeat = async () => {
-          if (index === beats.length) {
-            dialog.close();
+        timers = [
+          setTimeout(() => setBeat("speech"), 450),
+          setTimeout(() => setBeat("panic"), 1300),
+          setTimeout(async () => {
+            clearScene();
             try {
               await chooseTheme("crt");
             } finally {
-              warning.disabled = false;
-              warning.focus({ preventScroll: true });
+              unlock();
             }
-            return;
-          }
-          const message = beats[index++];
-          dialog.classList.toggle("vortex", message === "DONE IT...");
-          const interval = Math.min(110, 540 / message.length);
-          const letters = Array.from(message, (character, position) => {
-            const letter = document.createElement("span");
-            letter.textContent = character;
-            letter.style.animationDelay = `${position * interval}ms`;
-            return letter;
-          });
-          status.replaceChildren(...letters);
-          timer = setTimeout(nextBeat, 900);
-        };
-        nextBeat();
+          }, 2100),
+        ];
       });
-      dialog.addEventListener("cancel", () => {
-        clearTimeout(timer);
-        warning.disabled = false;
+      dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        clearScene();
+        unlock();
       });
       select.addEventListener("change", () => {
         const mode = valid(select.value) ? select.value : "automatic";

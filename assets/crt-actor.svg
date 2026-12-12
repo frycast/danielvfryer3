@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="crt-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#68db89" d="M0 0h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+    <pattern id="crt-raster" width="1" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#02150c" stroke-opacity=".45" d="M0 3.5h1"/>
+    </pattern>
+    <path id="crt-bust" d="M2 128v-12l8-12 32-12 7-8-9-11-6-17-4-20 4-14 12-13 30-6 18 4 7 10-2 17-5 10-2 27-11 15 7 8 29 12 9 14v8z"/>
+  </defs>
+  <use href="#crt-bust" fill="#092c1c" stroke="#83ff9d" stroke-width="2"/>
+  <!-- Swept hair, stepped temples and the lit plane of the cheek. -->
+  <path fill="#257549" d="m31 36 5-14L48 9l28-5 18 4 6 10-19 5-15 10-24 4-5 17z"/>
+  <path fill="url(#crt-dots)" d="m33 32 15-20 29-6 15 3-24 9-17 14zM77 53l16-9-3 26-13 15-8-6zM6 123l37-24 9 28z"/>
+  <path fill="#529862" d="m41 39 26-5-8 13-2 17-8-5-8-9z"/>
+  <g fill="none" stroke="#88ff9f">
+    <path d="m35 28 17-14 28-7m-43 26 19-15 33-8m-47 25 19-13 32-9m-27 20 16-11 14-4"/>
+    <path d="m38 42 6-6 17-3m6 0 13-6 10 4M58 46l-5 16 9 2 4-3m4-8 13-5 6-7M39 54l6 14 5 3m22-2 8-9 8-4m-43 19 13 10 14-1 9-9"/>
+    <path d="m49 86 13 12 17-12M45 92l15 14-9 8-12-18zm36-5-16 18 9 7 13-18zM59 107l5 2 4 18H54l7-15z"/>
+    <path d="m36 96-11 13 12 3-4 5 12 11m45-33 11 16-12 2 5 5-10 10M9 112l15-3m80 6 16 3"/>
+  </g>
+  <g class="crt-eyes" fill="#acffb0">
+    <path d="m41 44 12-1-3 5h-7zm25-2 17-5-2 5-13 4z"/>
+  </g>
+  <g class="crt-alarm" fill="#cbffd0">
+    <path d="M40 41h12v11H40zm26-4h16v13H66z"/>
+    <path fill="#061a0f" d="M44 44h4v5h-4zm27-4h5v6h-5z"/>
+  </g>
+  <path fill="#99ffa9" d="m49 71 19-2-5 4-11 1z"/>
+  <path class="crt-mouth" fill="#03190c" stroke="#aaffb4" d="m50 71 17-2-4 9-9 1z"/>
+  <use href="#crt-bust" fill="url(#crt-raster)"/>
+</svg>
