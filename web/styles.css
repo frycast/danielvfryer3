@@ -480,8 +480,66 @@ textarea {
   letter-spacing: -6px;
   margin-left: -5px;
 }
-.hero h1 span {
+.hero h1 > span > span {
   color: var(--blue);
+}
+.hero :is(.name-shard, .name-crack) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-crt-beat="panic"] .hero h1 {
+    /* The cut follows the central path in the fracture SVG. */
+    --name-cut: 57% -20%, 57% 11%, 52% 11%, 52% 18%, 46% 18%, 46% 29%, 54% 29%, 54% 35%, 49% 35%, 49% 42%, 42% 42%, 42% 55%, 50% 55%, 50% 61%, 45% 61%, 45% 68%, 36% 68%, 36% 81%, 44% 81%, 44% 87%, 38% 87%, 38% 94%, 32% 94%, 32% 120%;
+    position: relative;
+    display: grid;
+    width: max-content;
+  }
+  [data-crt-beat="panic"] .hero h1 > span { grid-area: 1 / 1; }
+  [data-crt-beat="panic"] .name-solid {
+    animation: name-recoil 450ms 950ms linear forwards;
+  }
+  [data-crt-beat="panic"] .name-shard {
+    display: block;
+    transform-origin: 44% 82%;
+    clip-path: polygon(var(--name-cut), 120% 120%, 120% -20%);
+    animation: name-shard-fall 450ms 950ms linear both;
+  }
+  [data-crt-beat="panic"] .name-crack {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    overflow: visible;
+    pointer-events: none;
+    animation: name-crack-spread 450ms 950ms linear both;
+  }
+  [data-crt-beat="panic"] .name-chips {
+    animation: name-chip-scatter 450ms 950ms steps(8) both;
+  }
+}
+@keyframes name-crack-spread {
+  0% { clip-path: inset(0 0 100%); }
+  34%, 72% { clip-path: inset(-20%); opacity: 1; }
+  100% { clip-path: inset(-35%); opacity: 0; }
+}
+@keyframes name-chip-scatter {
+  0%, 39% { opacity: 0; }
+  40% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(-6%, 25%) skewX(-10deg); }
+}
+@keyframes name-recoil {
+  from, to { clip-path: polygon(var(--name-cut), -20% 120%, -20% -20%); }
+  34% { transform: none; }
+  43% { transform: translate(-5px, -2px) skewX(-2deg); }
+  70%, 100% { transform: translateX(-2px); }
+}
+@keyframes name-shard-fall {
+  0% { visibility: hidden; }
+  0.1%, 34% { visibility: visible; transform: none; }
+  45% { transform: translate(6%, -2%) skewX(6deg); }
+  57% { transform: translate(7%, 3%) rotate(8deg); }
+  78% { opacity: 1; transform: translate(10%, 29%) rotate(17deg); }
+  100% { opacity: 0; transform: translate(16%, 105%) rotate(34deg); }
 }
 .role {
   font-size: 15px;

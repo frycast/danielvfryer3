@@ -17,7 +17,7 @@ async function verifyThemes(page, width) {
   await expect(picker.locator("option")).toHaveText(["Automatic", "Light", "Dark", "CRT Terminal"]);
   const reduced = width === 320;
   await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
-  const warning = page.getByRole("button", { name: "[ 👾 Click here, I dare you ]", exact: true });
+  const warning = page.getByRole("button", { name: "[ 🦖 Click here, I dare you ]", exact: true });
   await expect(warning).toBeVisible();
   if (width === 1440 || reduced) {
     await warning.click();

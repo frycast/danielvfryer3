@@ -82,7 +82,7 @@
             } finally {
               unlock();
             }
-          }, 2500),
+          }, 2700),
         ];
       });
       dialog.addEventListener("cancel", (event) => {
