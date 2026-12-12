@@ -11,6 +11,10 @@ body {
   opacity: 0.14;
   filter: grayscale(1);
 }
+[data-theme="crt"] .shark-background {
+  filter: none;
+  opacity: 0.32;
+}
 .sharks-toggle {
   position: fixed;
   bottom: 16px;

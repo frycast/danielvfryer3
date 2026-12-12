@@ -136,7 +136,7 @@
   gap: 0.45em;
   padding-inline: 0.85em;
 }
-[data-theme="crt"] :is(img, .shark-background) {
+[data-theme="crt"] img {
   filter: grayscale(1) contrast(1.2) sepia(1) saturate(4) hue-rotate(78deg);
 }
 [data-theme="crt"] .site-header nav {

@@ -664,6 +664,23 @@ function classicHalfWidth(s) {
   const k = (s - 0.84) / 0.16;
   return 0.019 * (1 - k) + 0.012 * Math.sin(k * Math.PI);
 }
+// A small skull, a slender neck, a deep oval trunk and a tapering tail.
+function plesiosaurHalfWidth(s) {
+  if (s < 0.1) return 0.021 + 0.02 * Math.sin(Math.PI * s / 0.1);
+  if (s < 0.43) return 0.021 + 0.012 * smoothstep(0.1, 0.43, s);
+  if (s < 0.82) return 0.033 + 0.08 * Math.sin(Math.PI * (s - 0.43) / 0.39);
+  return 0.033 * (1 - smoothstep(0.82, 1, s));
+}
+
+// A foreshortened paddle sweeps aft as the other pair reaches forward.
+function insidePaddle(s, across, root, stroke) {
+  const reach = 0.24 + 0.045 * stroke;
+  const fraction = across / reach;
+  if (fraction >= 1) return false;
+  const center = root + fraction * (0.095 - 0.065 * stroke);
+  const offset = (s - center) / 0.042;
+  return offset * offset + (2 * fraction - 1) ** 2 <= 1;
+}
 var SHAPES = {
   classic: {
     halfWidth: classicHalfWidth,
@@ -958,6 +975,13 @@ var AsciiRenderer = class {
     this.drawHeat();
     this.drawFish();
     this.drawSharks(t);
+    if (this.plesiosaurs) {
+      // Tint the existing glyph coverage, including antialiased edges and wake.
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillStyle = "#00FF66";
+      ctx.fillRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
+      ctx.globalCompositeOperation = "source-over";
+    }
   }
   // ── simulation → field ──────────────────────────────────────────────
   cellIndex(x, y) {
@@ -1063,11 +1087,24 @@ var AsciiRenderer = class {
     const s = bestS;
     const u = s * L;
     const shape = this.shape;
-    const w = shape.halfWidth(s) * L;
     this.hitDist = a;
     this.hitS = s;
     this.hitV = a * bestSign;
+    if (this.plesiosaurs) {
+      const across = a / L;
+      const width = plesiosaurHalfWidth(s);
+      if (across <= width) {
+        this.hitFlag = FLAG_BODY;
+        this.hitShade = 1 - across / (width || 1);
+        return true;
+      }
+      this.hitFlag = FLAG_FIN;
+      this.hitShade = 0.5;
+      return insidePaddle(s, across, 0.48, this.paddleStroke)
+        || insidePaddle(s, across, 0.71, -this.paddleStroke);
+    }
     const head = this.shape.head;
+    const w = shape.halfWidth(s) * L;
     if (head && u < L * (head.sweep + head.depth + head.notch)) {
       const span = L * head.span;
       const r = a / span;
@@ -1158,6 +1195,7 @@ var AsciiRenderer = class {
       const swim = clamp(sh.speed / 60, 0.4, 1.4);
       this.shape = SHAPES[sh.kind];
       this.sharkId = sh.id;
+      this.paddleStroke = Math.sin(sh.phase * 0.65);
       const kindIndex = KINDS.indexOf(sh.kind);
       for (let k = 0; k < N; k++) {
         const s = k / (N - 1);
@@ -1241,6 +1279,7 @@ var AsciiRenderer = class {
   drawSharks(t) {
     const { ctx, cols, rows, cw, ch, sharkFlag, sharkShade, sharkKey, sharkDepth, sharkKind } = this;
     const n = cols * rows;
+    if (this.plesiosaurs) ctx.fillStyle = "#00FF66";
     for (let i = 0; i < n; i++) {
       const flag = sharkFlag[i];
       if (!flag) continue;
@@ -1250,6 +1289,11 @@ var AsciiRenderer = class {
       const y = row * ch;
       const key = sharkKey[i];
       const shade = sharkShade[i];
+      if (this.plesiosaurs) {
+        const glyphs = flag === FLAG_EDGE ? EDGE_HEAVY : flag === FLAG_FIN ? "%+/" : "O#8";
+        ctx.fillText(glyphs[key % glyphs.length], x + cw / 2, y + ch / 2 + 1);
+        continue;
+      }
       const dim = 0.7 + 0.3 * sharkDepth[i];
       const [tr, tg, tb] = SHAPES[KINDS[sharkKind[i]]].tint;
       const tick = Math.floor(t * 2.4 + key % 997 / 97);

@@ -49,6 +49,7 @@ if (canvas && toggle) {
     function schedule() {
       cancelAnimationFrame(frame);
       const terminal = crt();
+      renderer.plesiosaurs = terminal;
       const active = !paused && !document.hidden;
       if (terminal && active) flock ??= createPterodactyls();
       flock?.setActive(terminal && active);
@@ -72,6 +73,7 @@ if (canvas && toggle) {
       const h = height || innerHeight;
       renderer.resize(w, h, Math.min(devicePixelRatio || 1, 1.5));
       world.resize(w, h, renderer.cellWidth, renderer.cellHeight);
+      renderer.plesiosaurs = crt();
       if (!paused) renderer.render(world, step);
     }
 
