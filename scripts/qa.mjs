@@ -17,7 +17,7 @@ async function verifyThemes(page, width) {
   await expect(picker.locator("option")).toHaveText(["Automatic", "Light", "Dark", "CRT Terminal"]);
   const reduced = width === 320;
   await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
-  const warning = page.getByRole("button", { name: "[ ⚠️ WARNING: Do not click here! ]", exact: true });
+  const warning = page.getByRole("button", { name: "[ 🦖 Click here, I dare you ]", exact: true });
   await expect(warning).toBeVisible();
   if (width === 1440 || reduced) {
     await warning.click();
@@ -37,6 +37,40 @@ async function verifyThemes(page, width) {
   await expect(picker).toHaveValue("crt");
   const phosphorBackground = "rgb(5, 17, 8)";
   await expect.poll(() => background(page)).toBe(phosphorBackground);
+  const flock = page.locator(".pterosaur");
+  if (sharksEnabled) {
+    const toggle = page.locator("[data-sharks-toggle]");
+    const sharks = page.locator("[data-sharks]");
+    if (reduced) {
+      await expect(toggle).toHaveText("Play creatures");
+      await expect(sharks).toBeHidden();
+      await expect(flock).toHaveCount(0);
+    } else {
+      await expect(toggle).toHaveText("Pause creatures");
+      await expect(flock).toHaveCount(3);
+      await expect(sharks).toBeVisible();
+      const pixels = () => sharks.evaluate(canvas => canvas.toDataURL());
+      const initialPixels = await pixels();
+      await expect.poll(pixels).not.toBe(initialPixels);
+      const bird = flock.last();
+      const position = () => bird.evaluate(el => el.getBoundingClientRect().x);
+      const initial = await position();
+      await expect.poll(position).not.toBe(initial);
+      await expect.poll(() => bird.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })).toBe(true);
+      const box = await bird.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(bird.getByText("*SKREE!*")).toBeVisible();
+      await toggle.click();
+      await expect(bird).toBeHidden();
+      await expect(sharks).toBeHidden();
+      await toggle.click();
+      await expect(bird).toBeVisible();
+      await expect(sharks).toHaveAttribute("data-state", "swimming");
+    }
+  }
   await expect(warning).toBeHidden();
   await expect(page.locator(".brand-dot")).toHaveCSS("animation-name", reduced ? "none" : "cursor-blink");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -47,6 +81,7 @@ async function verifyThemes(page, width) {
   const restore = page.getByRole("button", { name: "[ ⚠️ SYSTEM OVERLOAD: Click to restore! ]", exact: true });
   await restore.click();
   await expect(picker).toHaveValue("automatic");
+  await expect(flock.first()).toBeHidden();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await picker.selectOption("dark");
   await picker.selectOption("crt");

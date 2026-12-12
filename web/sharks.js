@@ -1,4 +1,6 @@
-// Optional background only. Disable it with background_sharks: false in data/site.yaml.
+import { createPterodactyls } from "./pterodactyls.js";
+
+// Optional creatures. Disable them with background_sharks: false in data/site.yaml.
 const canvas = document.querySelector("[data-sharks]");
 const toggle = document.querySelector("[data-sharks-toggle]");
 
@@ -30,6 +32,8 @@ if (canvas && toggle) {
     let frame = 0;
     let last = 0;
     const step = 1 / 30;
+    let flock;
+    const crt = () => document.documentElement.dataset.theme === "crt";
 
     function draw(now) {
       if (paused || document.hidden) return;
@@ -44,14 +48,18 @@ if (canvas && toggle) {
 
     function schedule() {
       cancelAnimationFrame(frame);
+      const terminal = crt();
+      const active = !paused && !document.hidden;
+      if (terminal && active) flock ??= createPterodactyls();
+      flock?.setActive(terminal && active);
       canvas.hidden = paused;
-      toggle.textContent = paused ? "Play sharks" : "Pause sharks";
+      toggle.textContent = `${paused ? "Play" : "Pause"} ${terminal ? "creatures" : "sharks"}`;
       canvas.dataset.state = paused
         ? "paused"
         : document.hidden
           ? "hidden"
           : "swimming";
-      if (!paused && !document.hidden) {
+      if (active) {
         last = 0;
         frame = requestAnimationFrame(draw);
       }
@@ -81,7 +89,11 @@ if (canvas && toggle) {
       schedule();
     });
     document.addEventListener("visibilitychange", schedule);
-    window.addEventListener("pagehide", () => cancelAnimationFrame(frame));
+    new MutationObserver(schedule).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    window.addEventListener("pagehide", () => {
+      cancelAnimationFrame(frame);
+      flock?.setActive(false);
+    });
     window.addEventListener("pageshow", schedule);
     window.addEventListener("resize", resize, { passive: true });
     resize();
