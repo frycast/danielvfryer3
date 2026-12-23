@@ -19,6 +19,12 @@ items:
     url: https://nand-to-kernel.netlify.app/
     action: Play the game
 
+  - title: Micro Drift
+    kind: Game
+    description: Explore a drop of water under a microscope. Hunt for food, dodge predators and bond with other organisms as you grow.
+    url: /micro-drift.html
+    action: Play the game
+
   - title: Maxwell’s Equations
     kind: Course
     description: Explore electromagnetic fields and waves through interactive lessons, then build a solver to simulate how waves travel.
