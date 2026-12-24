@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danny Fryer’s website</title>
+<meta name="claude:search" content="A personal website home page for a data scientist. Visitors drop blocks on a tiled floor until it gives way and the page falls into a green phosphor terminal world with a wireframe plesiosaur, where a jigsaw rebuilds the floor stronger. Below are a photo built from samples, working models for courses and games, a Shapley value demo and a cabinet of awards.">
+<meta name="description" content="Making Australian social research faster, cleaner, and harder to break.">
+<link rel="icon" href="media/icon.png">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="site.js"></script>
+<link rel="modulepreload" href="util.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="pterodactyls.js">
+<link rel="modulepreload" href="hero.js">
+<link rel="modulepreload" href="floor.js">
+<link rel="modulepreload" href="fracture.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="puzzle.js">
+<link rel="modulepreload" href="ride.js">
+<link rel="modulepreload" href="wave.js">
+</head>
+<body class="home">
+<div class="page-surface">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-header">
+  <a class="brand" href="#main">Danny Fryer<span class="brand-dot" aria-hidden="true"></span></a>
+  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#explore">Explore</a><a href="https://danielvfryer.netlify.app/experience/">Experience</a><a href="#featured">Research</a><a href="#recognition">Awards</a><a href="#contact">Contact</a><a href="https://github.com/frycast/cv/raw/master/cv/cv.pdf">CV</a></nav>
+  <button class="switch" type="button" role="switch" aria-checked="false" data-phosphor hidden><span>Phosphor</span><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<section class="hero" data-hero>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hello">Hi there, I’m</p>
+      <h1><span class="name-solid">Danny<br>Fryer.</span><span class="name-shard" aria-hidden="true">Danny<br>Fryer.</span><svg class="name-crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><path id="name-fissure" d="M57 -2V11H52V18H46V29H54V35H49V42H42V55H50V61H45V68H36V81H44V87H38V94H32V103 M46 29H38V24H32 M49 42H58V37H65V31 M36 81H26V75H20"/></defs><use href="#name-fissure" stroke="#0a0d0b" stroke-width="4"/><use href="#name-fissure" stroke="#3dff6e" stroke-width="1.5"/><path class="name-chips" fill="currentColor" d="M39 25h3v3h-3zM54 36h5v2h-5zM46 58h4v4h-4zM31 77h3v2h-3zM39 90h5v3h-5z"/></svg></h1>
+      <p class="tagline">Making Australian social research faster, cleaner, and harder to break.</p>
+      <p class="role">Senior Data Scientist (Data Infrastructure) &amp; Adjunct Lecturer</p>
+      <div class="actions"><a class="button" href="#explore">Explore and learn</a><a href="https://github.com/frycast/cv/raw/master/cv/cv.pdf">Download CV</a></div>
+    </div>
+    <div class="hero-play">
+      <button class="quiet" type="button" data-clear hidden>Clear</button>
+      <div class="stage"></div>
+      <div class="bench on-paper"><p><span data-floor-status aria-live="polite">Go on, try to break it.</span></p><div class="tray" role="group" aria-label="Things that break research systems"></div></div>
+      <div class="bench on-phosphor"><div class="guide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="guide-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#68db89" d="M0 0h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+    <pattern id="guide-raster" width="1" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#02150c" stroke-opacity=".45" d="M0 3.5h1"/>
+    </pattern>
+    <path id="guide-bust" d="M2 128v-12l8-12 32-12 7-8-9-11-6-17-4-20 4-14 12-13 30-6 18 4 7 10-2 17-5 10-2 27-11 15 7 8 29 12 9 14v8z"/>
+  </defs>
+  <use href="#guide-bust" fill="#092c1c" stroke="#83ff9d" stroke-width="2"/>
+  <!-- Swept hair, stepped temples and the lit plane of the cheek. -->
+  <path fill="#257549" d="m31 36 5-14L48 9l28-5 18 4 6 10-19 5-15 10-24 4-5 17z"/>
+  <path fill="url(#guide-dots)" d="m33 32 15-20 29-6 15 3-24 9-17 14zM77 53l16-9-3 26-13 15-8-6zM6 123l37-24 9 28z"/>
+  <path fill="#529862" d="m41 39 26-5-8 13-2 17-8-5-8-9z"/>
+  <g fill="none" stroke="#88ff9f">
+    <path d="m35 28 17-14 28-7m-43 26 19-15 33-8m-47 25 19-13 32-9m-27 20 16-11 14-4"/>
+    <path d="m38 42 6-6 17-3m6 0 13-6 10 4M58 46l-5 16 9 2 4-3m4-8 13-5 6-7M39 54l6 14 5 3m22-2 8-9 8-4m-43 19 13 10 14-1 9-9"/>
+    <path d="m49 86 13 12 17-12M45 92l15 14-9 8-12-18zm36-5-16 18 9 7 13-18zM59 107l5 2 4 18H54l7-15z"/>
+    <path d="m36 96-11 13 12 3-4 5 12 11m45-33 11 16-12 2 5 5-10 10M9 112l15-3m80 6 16 3"/>
+  </g>
+  <g class="crt-eyes" fill="#acffb0">
+    <path d="m41 44 12-1-3 5h-7zm25-2 17-5-2 5-13 4z"/>
+  </g>
+  <g class="crt-alarm" fill="#cbffd0">
+    <path d="M40 41h12v11H40zm26-4h16v13H66z"/>
+    <path fill="#061a0f" d="M44 44h4v5h-4zm27-4h5v6h-5z"/>
+  </g>
+  <path fill="#99ffa9" d="m49 71 19-2-5 4-11 1z"/>
+  <path class="crt-mouth" fill="#03190c" stroke="#aaffb4" d="m50 71 17-2-4 9-9 1z"/>
+  <use href="#guide-bust" fill="url(#guide-raster)"/>
+</svg>
+<p data-guide aria-live="polite">Let’s rebuild it stronger. Can I have a hand?</p></div><div class="dials" data-dials></div><div class="actions"><button class="button" type="button" data-fix>Just fix it</button><button class="quiet" type="button" data-pause>Pause motion</button></div><div class="parts" data-parts role="group" aria-label="Pieces to fit"></div></div>
+    </div>
+  </div>
+</section>
+<section class="wrap section about" id="about">
+  <div class="portrait-side">
+    <figure class="portrait" data-portrait>
+      <div class="portrait-frame"><img src="media/portrait.jpg" alt="Portrait of Dr. Danny Fryer" width="980" height="1214"><canvas aria-hidden="true"></canvas></div>
+      <div class="sampler"><output>The whole photo</output><input type="range" min="0" max="100" step="0.5" value="100" aria-label="How much of the photo to sample"></div>
+      <figcaption>I have approximate knowledge of many things</figcaption>
+    </figure>
+    <p class="muted">Melbourne, Australia</p>
+  </div>
+  <div class="bio" id="biography">
+    <h2>A bit about me</h2>
+    <p class="lead">Engineering, research and making things simpler.</p>
+    <div class="prose" data-biography><p>I like finding solutions to messy problems involving data, people and technology. I have a PhD in understanding machine learning and AI models. One thing I’m especially interested in right now is helping developers use AI agents to help them focus on higher-level engineering concepts, speed up parts of their work, and grow their knowledge / push themselves more.</p>
+<p>I think of most engineering challenges as being about choosing the right problems and reducing complexity over time.</p>
+<p>Lately I think the hardest part is recognising the limits and strengths of the tools we have... as those tools are changing faster than ever!</p>
+<p>I&#39;m currently leading data infrastructure work in social research. I can ship clean scalable systems as well as formal predictive or statistical models.</p>
+<p>My work has included:</p>
+<ul>
+<li>Building a data platform that more than doubled project throughput while surviving major migrations,</li>
+<li>Advising on company AI strategy and adoption (for large language models). This includes training and policy development,</li>
+<li>Developing core business logic (including incentives, engagement workflows, sampling workflows, survey deployment processes, and more), and</li>
+<li>Deploying predictive ML models and probabilistic algorithms (such as burden-control methods) that operate under real-world non-ideal conditions.</li>
+</ul>
+<p>I care about systems that are robust, maintainable, and that help people make better decisions.</p>
+<p>I also deeply enjoy teaching, especially short, focused workshops where I can design the whole experience and make it genuinely valuable for the people in the room.</p>
+<p>Outside of work I enjoy surfing, parenting and learning whatever I can get my hands on.</p>
+<hr>
+<blockquote>
+<p>&quot;Uncertainty is not an accident of the scientific method, but its substance&quot; — Andrea Saltelli.</p>
+</blockquote>
+<blockquote>
+<p>&quot;An approximate answer to the right problem is worth a good deal more than an exact answer to an approximate problem&quot; — John Tukey.</p>
+</blockquote>
+<blockquote>
+<p>&quot;Whenever there is a simple error that most laypeople fall for, there is always a slightly more sophisticated version of the same problem that experts fall for.&quot; - Amos Tversky</p>
+</blockquote>
+</div>
+    <div class="facts">
+      <div><h3>Education</h3><ul><li><strong>Doctorate (PhD), Statistics</strong><br>The University of Queensland<br><span class="muted">January 2019 – April 2023</span></li><li><strong>Bachelor of Science with First Class Honours, Mathematics and Statistics</strong><br>La Trobe University<br><span class="muted">2014 – November 2018</span></li><li><strong>Bachelor of Arts, Sociology and Anthropology</strong><br>La Trobe University<br><span class="muted">2010</span></li></ul></div>
+      <div><h3>What I’m interested in</h3><ul><li>AI agents for developers</li><li>Stats/AI/ML</li><li>Data infrastructure</li><li>Coding and development</li><li>Uncertainty and decisions</li><li>Education</li></ul>
+      <h3>Languages</h3><ul><li>Spanish, <span class="muted">Limited Working</span></li><li>English, <span class="muted">Native or Bilingual</span></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="wrap affiliations" aria-label="Affiliations"><a href="https://srcentre.com.au/">The Social Research Centre</a><span>The University of Queensland</span><span>La Trobe University</span></section>
+<section class="wrap section" id="explore" data-shelf>
+  <div class="heading"><h2>Explore and learn</h2><p class="lead">Courses, games and open-source tools. Everything on the shelf works. Play with it.</p></div>
+  <ul class="shelf"><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Slide to change the query</p><div class="toy" data-toy="sql"></div></div><div class="plaque"><h3><a href="https://github.com/frycast/SQL_course">Introduction to SQL</a></h3><p>A textbook, slides and scripts for learning SQL, with material from my four-day course.</p><p class="more"><a href="https://github.com/frycast/SQL_course" aria-label="View course materials: Introduction to SQL">View course materials</a> <span class="muted">Course</span></p></div></li><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Drag the green branch along main</p><div class="toy" data-toy="git"></div></div><div class="plaque"><h3><a href="https://night-shift-at-shackleton.netlify.app">Night Shift at Shackleton</a></h3><p>Learn Git on a lunar base. Practise stash, cherry-pick, reset, rebase and reflog while watching the commit graph change.</p><p class="more"><a href="https://night-shift-at-shackleton.netlify.app" aria-label="Play the game: Night Shift at Shackleton">Play the game</a> <span class="muted">Game</span></p></div></li><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Flip the two inputs</p><div class="toy" data-toy="nand"></div></div><div class="plaque"><h3><a href="https://nand-to-kernel.netlify.app/">NAND to Kernel</a></h3><p>Build a computer from NAND gates, then become the operating system that runs it.</p><p class="more"><a href="https://nand-to-kernel.netlify.app/" aria-label="Play the game: NAND to Kernel">Play the game</a> <span class="muted">Game</span></p></div></li><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Lead it to food</p><div class="toy" data-toy="drift"></div></div><div class="plaque"><h3><a href="https://danielvfryer.netlify.app/micro-drift.html">Micro Drift</a></h3><p>Explore a drop of water under a microscope. Hunt for food, dodge predators and bond with other organisms as you grow.</p><p class="more"><a href="https://danielvfryer.netlify.app/micro-drift.html" aria-label="Play the game: Micro Drift">Play the game</a> <span class="muted">Game</span></p></div></li><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Drag the source around</p><div class="toy" data-toy="wave"></div></div><div class="plaque"><h3><a href="https://danielvfryer.netlify.app/maxwell-course.html">Maxwell’s Equations</a></h3><p>Explore electromagnetic fields and waves through interactive lessons, then build a solver to simulate how waves travel.</p><p class="more"><a href="https://danielvfryer.netlify.app/maxwell-course.html" aria-label="Start the course: Maxwell’s Equations">Start the course</a> <span class="muted">Course</span></p></div></li><li class="object"><div class="play" hidden><p class="hint"><b>Try it</b> Spin the sky</p><div class="toy" data-toy="sphere"></div></div><div class="plaque"><h3><a href="https://github.com/frycast/rcosmo">rcosmo</a></h3><p>An R package for analysing and visualising spherical, HEALPix and cosmic microwave background data.</p><p class="more"><a href="https://github.com/frycast/rcosmo" aria-label="View the package: rcosmo">View the package</a> <span class="muted">Software</span></p></div></li></ul>
+</section>
+<section class="wrap section" id="experience">
+  <div class="heading"><h2>Current work</h2><p class="lead">Data infrastructure, teaching and technical leadership. <a href="https://danielvfryer.netlify.app/experience/">See my full experience</a></p></div>
+  <div class="jobs"><article class="job"><h3>Senior Data Scientist (Data Infrastructure)</h3><p class="org">The Social Research Centre</p><p class="muted">June 2023 – Present</p><p>Led the design and delivery of a multi-system data integration and analytics platform, doubling system throughput and ensuring stability through three major infrastructure migrations, while acting as the technical link between engineering, operations, and executive stakeholders.</p></article><article class="job"><h3>Adjunct Lecturer</h3><p class="org">La Trobe University</p><p class="muted">December 2023 – Present</p><p>Honorary position in recognition of professional and academic standing within the university</p></article><article class="job"><h3>Course Instructor</h3><p class="org">The University of Auckland</p><p class="muted">November 2018 – Present</p><p>Instructor and course author for the New Zealand Social Statistics Network at the University of Auckland, delivering a four-day intensive course on SQL and the Integrated Data Infrastructure (IDI).</p></article></div>
+  <h3 class="skills-title" id="skills">Skills &amp; disciplines</h3>
+  <ul class="skills"><li>Data infrastructure</li><li>AI-Assisted Engineering</li><li>Statistical modelling</li><li>Data &amp; Systems Architecture</li><li>Bridging Stats, Ops &amp; Engineering</li><li>Teaching &amp; technical enablement</li></ul>
+</section>
+<section class="wrap section" id="featured"><div class="heading"><h2>Research &amp; publications</h2><p class="lead">Explainable AI, Shapley values and uncertainty. <a href="https://danielvfryer.netlify.app/publication/">See all publications</a></p></div><div class="shapley" data-shapley hidden>
+  <div class="shapley-intro"><h3>Who gets the credit?</h3><p>Five features try to predict how tall someone is. Drag them on and off the team, or tap them. The bar shows how much of the variation in height they explain together, split between them by Shapley value.</p><p class="muted">Made-up numbers, real arithmetic.</p></div>
+  <div class="zones"><div class="zone" data-zone="team"><h4>On the team</h4><div class="chips"></div></div><div class="zone" data-zone="bench"><h4>On the bench</h4><div class="chips"></div></div></div>
+  <div class="credit-row"><p><strong data-total></strong> explained</p><div class="credit-bar"></div></div>
+  <p class="verdict" data-note aria-live="polite"></p>
+</div><div class="papers"><article class="paper" data-paper data-search="shapley values for feature selection: the good, the bad and the axioms danny fryer, phd inga strumke hien nguyen the shapley value has become popular in the explainable ai (xai) literature, thanks, to a large extent, to a solid theoretical foundation, including four “favourable and fair” axioms for attribution in transferable utility games."><div class="paper-figure"><img src="papers/shapley-axioms.png" alt="A secret-holder style payoff" loading="lazy"></div><div><h3><a href="https://danielvfryer.netlify.app/publication/shapley-axioms/">Shapley values for feature selection: the good, the bad and the axioms</a></h3><p class="muted">Danny Fryer, PhD, Inga Strumke, Hien Nguyen<br>February 2021</p><p>The Shapley value has become popular in the Explainable AI (XAI) literature, thanks, to a large extent, to a solid theoretical foundation, including four “favourable and fair” axioms for attribution in transferable utility games.</p><p class="links"><a href="https://danielvfryer.netlify.app/publication/shapley-axioms/shapley-axioms.pdf">Read paper</a><a href="https://danielvfryer.netlify.app/publication/shapley-axioms/cite.bib">Download citation</a></p></div></article><article class="paper" data-paper data-search="shapley value confidence intervals for attributing variance explained danny fryer, phd inga strumke hien nguyen under a weak assumption that the joint distribution is pseudo-elliptical, we obtain the asymptotic normality of the shapley values."><div class="paper-figure"><img src="papers/confidence.png" alt="Map of Melbourne suburbs included in the study" loading="lazy"></div><div><h3><a href="https://danielvfryer.netlify.app/publication/confidence/">Shapley Value Confidence Intervals for Attributing Variance Explained</a></h3><p class="muted">Danny Fryer, PhD, Inga Strumke, Hien Nguyen<br>October 2020</p><p>Under a weak assumption that the joint distribution is pseudo-elliptical, we obtain the asymptotic normality of the Shapley values.</p><p class="links"><a href="https://danielvfryer.netlify.app/publication/confidence/fams-06-587199.pdf">Read paper</a><a href="https://danielvfryer.netlify.app/publication/confidence/cite.bib">Download citation</a></p></div></article><article class="paper" data-paper data-search="model independent feature attributions: shapley values that uncover non-linear dependencies danny fryer, phd inga strumke hien nguyen in this work, we consider an alternative and novel formulation which leads to the first instance of what we call model-independent shapley values."><div class="paper-figure"><img src="papers/sunnies.png" alt="Comparing characteristic functions" loading="lazy"></div><div><h3><a href="https://danielvfryer.netlify.app/publication/sunnies/">Model independent feature attributions: Shapley values that uncover non-linear dependencies</a></h3><p class="muted">Danny Fryer, PhD, Inga Strumke, Hien Nguyen<br>October 2020</p><p>In this work, we consider an alternative and novel formulation which leads to the first instance of what we call model-independent Shapley values.</p><p class="links"><a href="https://danielvfryer.netlify.app/publication/sunnies/peerj-cs-582.pdf">Read paper</a><a href="https://danielvfryer.netlify.app/publication/sunnies/cite.bib">Download citation</a></p></div></article></div><p data-no-results hidden>No papers match your search. Try “Shapley” or clear the search.</p></section>
+<section class="wrap section" id="recognition">
+  <div class="heading"><h2>Honors &amp; awards</h2><p class="lead">17 drawers. Open one.</p></div>
+  <ul class="cabinet"><li class="drawer"><details name="award"><summary><span class="label"><strong>SSA President’s Award for Leadership in Statistics</strong><span>Statistical Society of Australia, August 2022</span></span><i aria-hidden="true"></i></summary><div class="card"><p>Awarded to the 2020-2022 Branch Councils.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Associate Fellow of the Higher Education Academy</strong><span>Advance HE, July 2021</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Internationally recognised fellowship. Demonstrates a commitment to professionalism and excellence in teaching in higher education.</p>
+</div></details></li><li class="drawer large"><details name="award"><summary><span class="label"><strong>Future Superstar Award, Faculty of Science</strong><span>The University of Queensland, March 2021</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with The University of Queensland</p><p>Awarded to up to two PhD students in the Faculty of Science at The University of Queensland, each year. The award description reads:</p>
+<blockquote>
+<p>Daniel has a strong history of volunteer and service work. Last year he organised an online nation-wide Industry Showcase event for data scientists. The event attracted over 180 attendees, including from Italy and Germany. Daniel is a national communications committee member for the non-profit Statistical Society of Australia, has engaged in youth mathematics outreach, and served two years with the State Emergency Services. Daniel is an enthusiastic teacher who employs innovative teaching strategies. During his undergraduate degree he voluntarily wrote a 300 page textbook on probability theory for undergraduates. Daniel is also an avid and community-minded programmer. He has authored a number of excellent open source software packages for public use.</p>
+</blockquote>
+<p><a href="https://science.uq.edu.au/article/2021/04/2020-faculty-science-awards-announced">Faculty of Science award announcement</a></p></div></details></li><li class="drawer large"><details name="award"><summary><span class="label"><strong>Vice Chancellor&#39;s Sessional Teaching Award</strong><span>La Trobe University, December 2020</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>For an approach to teaching and the support of learning that influences, motivates and inspires students to learn. Awarded to a maximum of two sessional teachers each year at La Trobe University.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Highly Commended, Australian Astrostatistics Association awards</strong><span>Australian Astrostatistics Association, 2020</span></span><i aria-hidden="true"></i></summary><div class="card"><p>For the rcosmo research software.</p>
+</div></details></li><li class="drawer large"><details name="award"><summary><span class="label"><strong>Three Minute Thesis Competition, People&#39;s Choice Award</strong><span>Faculty of Science, The University of Queensland, August 2020</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with The University of Queensland</p><p>Faculty wide competition: clear, accessible and engaging communication of big, complex ideas.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>First prize - UQ Pitching Research Competition</strong><span>The University of Queensland, December 2019</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with The University of Queensland</p><p>A university wide competition among higher degree research students to produce the best 2-page written research proposal and 10 minute video presentation, pitched to an audience of academic experts. Other finalists produced excellent submissions from the School of Dentistry, Business School, School of Human Movement and Nutrition Sciences, The School of Languages and Cultures and the School of Chemical Engineering.</p>
+<p><a href="https://youtu.be/h-m8QwLq29Y">Watch my winning submission</a></p></div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Research Training Program Scholarship</strong><span>The University of Queensland, April 2019</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with The University of Queensland</p><p>Competitive stipend and full tuition fees for 4 years of doctorate research in statistics and machine learning.</p>
+</div></details></li><li class="drawer large"><details name="award"><summary><span class="label"><strong>David Myer&#39;s Medal</strong><span>La Trobe University, December 2018</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded annually to the most outstanding honours student in the college of Science, Health and Engineering at La Trobe University.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>The Department Prize in Fourth Year Statistics</strong><span>Department of Mathematics and Statistics La Trobe University, November 2018</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded to the most outstanding student in fourth year statistics (honours).</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>4 x Pro Vice Chancellor&#39;s Commendation (2014, 2015, 2016 and 2017)</strong><span>La Trobe University, November 2017</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Received once per year during Bachelor of Science, including Honours year.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>LTSU Silver Scholarship</strong><span>La Trobe Student Union, October 2017</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>For demonstrating active engagement and outstanding passion for mathematics and statistics, along with strong involvement in the La Trobe student community. Three silver scholarships are awarded university-wide annually. Silver is the highest grade awarded on merit alone.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>The Department Prize in Third Year Statistics</strong><span>Mathematics and Statistics Department, La Trobe University, November 2016</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded to the most outstanding student in third year statistics.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Professor CJ Eliezer Prize in Second Year Mathematics</strong><span>La Trobe University, November 2015</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded to the top second-year mathematics student at La Trobe enrolled in at least 45 credit points of second-year mathematics subjects.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>La Trobe Award in Community Engagement</strong><span>La Trobe University, November 2014</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded for outstanding volunteer efforts contributing to the local community.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Professor Jim Morrison Prize for Chemistry 1</strong><span>La Trobe University, November 2014</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded to the top student in the first year subject CHE1CHF, Chemistry Foundations, at La Trobe.</p>
+</div></details></li><li class="drawer"><details name="award"><summary><span class="label"><strong>Professor Jim Morrison Prize for Chemistry 2</strong><span>La Trobe University, November 2014</span></span><i aria-hidden="true"></i></summary><div class="card"><p class="muted">Associated with La Trobe University</p><p>Awarded to the top student in the first year subject CHE1APL, Chemistry Applications, at La Trobe.</p>
+</div></details></li></ul>
+</section>
+<section class="contact" id="contact"><div class="wrap contact-grid">
+  <div><h2>Let’s get in touch.</h2><p class="lead">Fill out the form if you’d like to get in touch.</p><p><a class="email" href="mailto:danielvfryer@gmail.com">danielvfryer@gmail.com</a></p><p class="muted">Melbourne, Australia</p><p class="links"><a href="https://calendly.com/danielvfryer">Book an appointment</a><a href="https://twitter.com/_frycast">DM Me</a></p><h3>Find me online</h3><p class="links"><a href="https://scholar.google.co.uk/citations?user=DBWm9DYAAAAJ">Google Scholar</a><a href="https://github.com/frycast">GitHub</a><a href="https://orcid.org/0000-0001-6032-0522">ORCID</a><a href="https://linkedin.com/in/dvfryer">LinkedIn</a><a href="https://medium.com/@danielvfryer">Medium</a></p></div>
+  <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label>Your name<input id="name" name="name" autocomplete="name" required maxlength="200"></label><label>Email address<input id="email" type="email" name="email" autocomplete="email" required maxlength="254"></label><label>Message<textarea id="message" name="message" rows="5" required maxlength="10000"></textarea></label><p class="form-status" data-form-status role="alert" hidden>Your message could not be sent. Please try again or <a href="mailto:danielvfryer@gmail.com">email danielvfryer@gmail.com</a>.</p><button class="button" type="submit">Send message</button></form>
+</div></section>
+</main>
+<footer class="wrap site-footer"><p>© 2026 Daniel Fryer</p><button type="button" class="quiet" data-pause hidden>Pause motion</button><a href="#main">Back to top</a></footer>
+</div>
+<dialog class="crt-scene" aria-label="The page is breaking"><div class="crt-actor"><p class="crt-bubble"><span>Oh no, what's happening?!</span></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="crt-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#68db89" d="M0 0h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+    <pattern id="crt-raster" width="1" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#02150c" stroke-opacity=".45" d="M0 3.5h1"/>
+    </pattern>
+    <path id="crt-bust" d="M2 128v-12l8-12 32-12 7-8-9-11-6-17-4-20 4-14 12-13 30-6 18 4 7 10-2 17-5 10-2 27-11 15 7 8 29 12 9 14v8z"/>
+  </defs>
+  <use href="#crt-bust" fill="#092c1c" stroke="#83ff9d" stroke-width="2"/>
+  <!-- Swept hair, stepped temples and the lit plane of the cheek. -->
+  <path fill="#257549" d="m31 36 5-14L48 9l28-5 18 4 6 10-19 5-15 10-24 4-5 17z"/>
+  <path fill="url(#crt-dots)" d="m33 32 15-20 29-6 15 3-24 9-17 14zM77 53l16-9-3 26-13 15-8-6zM6 123l37-24 9 28z"/>
+  <path fill="#529862" d="m41 39 26-5-8 13-2 17-8-5-8-9z"/>
+  <g fill="none" stroke="#88ff9f">
+    <path d="m35 28 17-14 28-7m-43 26 19-15 33-8m-47 25 19-13 32-9m-27 20 16-11 14-4"/>
+    <path d="m38 42 6-6 17-3m6 0 13-6 10 4M58 46l-5 16 9 2 4-3m4-8 13-5 6-7M39 54l6 14 5 3m22-2 8-9 8-4m-43 19 13 10 14-1 9-9"/>
+    <path d="m49 86 13 12 17-12M45 92l15 14-9 8-12-18zm36-5-16 18 9 7 13-18zM59 107l5 2 4 18H54l7-15z"/>
+    <path d="m36 96-11 13 12 3-4 5 12 11m45-33 11 16-12 2 5 5-10 10M9 112l15-3m80 6 16 3"/>
+  </g>
+  <g class="crt-eyes" fill="#acffb0">
+    <path d="m41 44 12-1-3 5h-7zm25-2 17-5-2 5-13 4z"/>
+  </g>
+  <g class="crt-alarm" fill="#cbffd0">
+    <path d="M40 41h12v11H40zm26-4h16v13H66z"/>
+    <path fill="#061a0f" d="M44 44h4v5h-4zm27-4h5v6h-5z"/>
+  </g>
+  <path fill="#99ffa9" d="m49 71 19-2-5 4-11 1z"/>
+  <path class="crt-mouth" fill="#03190c" stroke="#aaffb4" d="m50 71 17-2-4 9-9 1z"/>
+  <use href="#crt-bust" fill="url(#crt-raster)"/>
+</svg>
+</div></dialog>
+</body>
+</html>
