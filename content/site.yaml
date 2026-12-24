@@ -1,0 +1,440 @@
+# Everything on the site lives here, apart from papers (content/papers/).
+# Text blocks after a | are Markdown.
+
+site:
+  title: Daniel Fryer
+  url: https://danielvfryer.netlify.app/
+  email: danielvfryer@gmail.com
+  address:
+    city: Melbourne
+    country: Australia
+  appointment_url: https://calendly.com/danielvfryer
+  contact_links:
+    - name: DM Me
+      url: https://twitter.com/_frycast
+
+profile:
+  name: Danny Fryer, PhD
+  role: Senior Data Scientist (Data Infrastructure) & Adjunct Lecturer
+  tagline: Making Australian social research faster, cleaner, and harder to break.
+  organizations:
+    - name: The Social Research Centre
+      url: https://srcentre.com.au/
+    - name: The University of Queensland
+    - name: La Trobe University
+  interests:
+    - AI agents for developers
+    - Stats/AI/ML
+    - Data infrastructure
+    - Coding and development
+    - Uncertainty and decisions
+    - Education
+  education:
+    - course: Doctorate (PhD), Statistics
+      institution: The University of Queensland
+      year: January 2019 – April 2023
+    - course: Bachelor of Science with First Class Honours, Mathematics and Statistics
+      institution: La Trobe University
+      year: 2014 – November 2018
+    - course: Bachelor of Arts, Sociology and Anthropology
+      institution: La Trobe University
+      year: 2010
+  languages:
+    - name: Spanish
+      proficiency: Limited Working
+    - name: English
+      proficiency: Native or Bilingual
+  cv: https://github.com/frycast/cv/raw/master/cv/cv.pdf
+  social:
+    - name: Google Scholar
+      url: https://scholar.google.co.uk/citations?user=DBWm9DYAAAAJ
+    - name: GitHub
+      url: https://github.com/frycast
+    - name: ORCID
+      url: https://orcid.org/0000-0001-6032-0522
+    - name: LinkedIn
+      url: https://linkedin.com/in/dvfryer
+    - name: Medium
+      url: https://medium.com/@danielvfryer
+
+motto: I have approximate knowledge of many things
+
+biography: |
+  I like finding solutions to messy problems involving data, people and technology. I have a PhD in understanding machine learning and AI models. One thing I’m especially interested in right now is helping developers use AI agents to help them focus on higher-level engineering concepts, speed up parts of their work, and grow their knowledge / push themselves more.
+
+  I think of most engineering challenges as being about choosing the right problems and reducing complexity over time.
+
+  Lately I think the hardest part is recognising the limits and strengths of the tools we have... as those tools are changing faster than ever!
+
+  I'm currently leading data infrastructure work in social research. I can ship clean scalable systems as well as formal predictive or statistical models.
+
+  My work has included:
+
+  - Building a data platform that more than doubled project throughput while surviving major migrations,
+  - Advising on company AI strategy and adoption (for large language models). This includes training and policy development,
+  - Developing core business logic (including incentives, engagement workflows, sampling workflows, survey deployment processes, and more), and
+  - Deploying predictive ML models and probabilistic algorithms (such as burden-control methods) that operate under real-world non-ideal conditions.
+
+  I care about systems that are robust, maintainable, and that help people make better decisions.
+
+  I also deeply enjoy teaching, especially short, focused workshops where I can design the whole experience and make it genuinely valuable for the people in the room.
+
+  Outside of work I enjoy surfing, parenting and learning whatever I can get my hands on.
+
+  ---
+
+  > "Uncertainty is not an accident of the scientific method, but its substance" — Andrea Saltelli.
+
+  > "An approximate answer to the right problem is worth a good deal more than an exact answer to an approximate problem" — John Tukey.
+
+  > "Whenever there is a simple error that most laypeople fall for, there is always a slightly more sophisticated version of the same problem that experts fall for." - Amos Tversky
+
+skills:
+  - Data infrastructure
+  - AI-Assisted Engineering
+  - Statistical modelling
+  - Data & Systems Architecture
+  - Bridging Stats, Ops & Engineering
+  - Teaching & technical enablement
+
+# Each item sits on the shelf with a small working model. `toy` picks it from
+# src/shelf.js; leave `toy` out and the item shows as text only.
+explore:
+  title: Explore and learn
+  intro: Courses, games and open-source tools.
+  items:
+    - title: Introduction to SQL
+      toy: sql
+      hint: Slide to change the query
+      kind: Course
+      description: A textbook, slides and scripts for learning SQL, with material from my four-day course.
+      url: https://github.com/frycast/SQL_course
+      action: View course materials
+
+    - title: Night Shift at Shackleton
+      toy: git
+      hint: Drag the green branch along main
+      kind: Game
+      description: Learn Git on a lunar base. Practise stash, cherry-pick, reset, rebase and reflog while watching the commit graph change.
+      url: https://night-shift-at-shackleton.netlify.app
+      action: Play the game
+
+    - title: NAND to Kernel
+      toy: nand
+      hint: Flip the two inputs
+      kind: Game
+      description: Build a computer from NAND gates, then become the operating system that runs it.
+      url: https://nand-to-kernel.netlify.app/
+      action: Play the game
+
+    - title: Micro Drift
+      toy: drift
+      hint: Lead it to food
+      kind: Game
+      description: Explore a drop of water under a microscope. Hunt for food, dodge predators and bond with other organisms as you grow.
+      url: /micro-drift.html
+      action: Play the game
+
+    - title: Maxwell’s Equations
+      toy: wave
+      hint: Drag the source around
+      kind: Course
+      description: Explore electromagnetic fields and waves through interactive lessons, then build a solver to simulate how waves travel.
+      url: /maxwell-course.html
+      action: Start the course
+
+    - title: rcosmo
+      toy: sphere
+      hint: Spin the sky
+      kind: Software
+      description: An R package for analysing and visualising spherical, HEALPix and cosmic microwave background data.
+      url: https://github.com/frycast/rcosmo
+      action: View the package
+
+# Transcribed from the LinkedIn profile PDF supplied by Danny on 21 October 2026.
+# Dates are the explicit month/year ranges, not the export's relative durations.
+experience:
+  - organization: The Social Research Centre
+    role: Senior Data Scientist (Data Infrastructure)
+    start: June 2023
+    end: Present
+    featured: true
+    summary: Led the design and delivery of a multi-system data integration and analytics platform, doubling system throughput and ensuring stability through three major infrastructure migrations, while acting as the technical link between engineering, operations, and executive stakeholders.
+    description: |
+      Led the design and delivery of a multi-system data integration and analytics platform, doubling system throughput and ensuring stability through three major infrastructure migrations, while acting as the technical link between engineering, operations, and executive stakeholders. Owned operationally critical logic across systems (e.g. unsubscribe flows, financial incentive rules, failed redirect recovery, member portal experience) and built custom interfaces to close workflow gaps. Delivered a production propensity model to predict participant completion, gaining first-hand insight into intervention feedback loops and the complexity of deploying ML in live systems. Also developed and maintained reporting infrastructure (Power BI models, Shiny dashboards, SQL data models) and guided platform roadmap in collaboration with execs.
+
+  - organization: The Social Research Centre
+    role: Data Scientist
+    start: August 2021
+    end: June 2023
+    location: Melbourne, Victoria, Australia
+
+  - organization: La Trobe University
+    role: Adjunct Lecturer
+    start: December 2023
+    end: Present
+    location: Melbourne, Victoria, Australia
+    featured: true
+    summary: Honorary position in recognition of professional and academic standing within the university
+    description: Honorary position in recognition of professional and academic standing within the university
+
+  - organization: La Trobe University
+    role: Associate Lecturer
+    start: January 2023
+    end: December 2023
+    description: |
+      Associate Lecturer and Associate Fellow of the Higher Education Academy (AFHEA), responsible for designing and delivering undergraduate subjects in statistics and data science, including Probability for Statistics and Data Science and Meta-Analysis (STM4PDS, STA5MA). Led subject coordination, curriculum development, and creative strategies to boost engagement, confidence, and deep learning. Developed technically rigorous, accessible assessments and materials—bridging theoretical understanding with real-world data applications. Regularly integrate contemporary research and best practices in teaching, contributing to academic networks and pedagogical innovation.
+
+  - organization: La Trobe University
+    role: Sessional Lecturer
+    start: July 2018
+    end: January 2023
+    location: Melbourne, Australia
+    description: |
+      Recipient of the Vice-Chancellor's Sessional Teaching Award 2020.
+
+      Subjects:
+      - Meta-Analysis (Master's)
+      - Applied Statistical Methods (Undergraduate)
+      - Linear Models (Undergraduate)
+
+      Tools and techniques: R, RevMan, Metafor, reviewing published meta-analysis to assess scientific evidence, detect and explain heterogeneity via techniques such as subgroup analysis and meta-regression.
+
+      Subject codes: STA5MA, STA3ASM, STA3LM.
+
+  - organization: La Trobe University
+    role: Instructor - Databases (Masters)
+    start: March 2018
+    end: January 2022
+    location: Bundoora
+    description: |
+      Tools: PL/SQL, Oracle SQLPlus, Extended Entity Relationship (EER) modelling for relational database design, normalization.
+
+      - Teaching hands-on material to over 150 students in five two-hour labs p/w.
+      - Fast-paced help sessions, debugging individual code for 40+ students in one hour (what a rush!).
+      - Create and review SQL and database design assignments.
+      - Mark roughly 400 student assignments per semester.
+
+      Subject codes: CSE2DBF and CSE4DBF
+
+  - organization: La Trobe University
+    role: Research Software Developer
+    start: June 2018
+    end: February 2019
+    location: Melbourne, Australia
+    description: |
+      Lead developer and maintainer of R package 'rcosmo' for analysis of cosmological data.
+
+      Highly Commended at the Australian Astrostatistics Association 2020 awards.
+
+      - Published on the Comprehensive R Archive Network (CRAN).
+      - Over 13,000 downloads on CRAN (with currently over 150 per week).
+      - Manuscript published in the R Journal.
+      - Funded in part by an Australian government research grant.
+    links:
+      - name: rcosmo on CRAN
+        url: https://cran.r-project.org/web/packages/rcosmo/index.html
+
+  - organization: La Trobe University
+    role: Tutor - Engineering Statistics
+    start: June 2018
+    end: January 2019
+    description: |
+      Probability and statistics applied to engineering problems.
+
+      Subject code: STM2EPS
+
+  - organization: The University of Auckland
+    role: Course Instructor
+    start: November 2018
+    end: Present
+    location: Auckland, New Zealand
+    featured: true
+    summary: Instructor and course author for the New Zealand Social Statistics Network at the University of Auckland, delivering a four-day intensive course on SQL and the Integrated Data Infrastructure (IDI).
+    description: |
+      Instructor and course author for the New Zealand Social Statistics Network at the University of Auckland, delivering a four-day intensive course on SQL and the Integrated Data Infrastructure (IDI). Delivered the course over 14 times to academic and professional audiences in government, research, and social science. Wrote the accompanying course textbook, designed for clarity, accessibility, and real-world data application. Consistently achieved 5-star student experience ratings. Strong focus on empowering non-technical professionals to work effectively with complex data systems, query design, and relational thinking—experience that informs my broader interest in technical enablement, infrastructure, and education.
+
+  - organization: Monash University
+    role: Research Statistician
+    start: October 2020
+    end: January 2022
+    location: Australia
+    description: |
+      Statistical consulting / contract work on survey design and analysis, in Politics and International Relations.
+
+      Project: Mobilising Insights in Defence and Security (MINDS) study, Canada, with Prof Maria Rost Rublee.
+
+  - organization: The University of Queensland
+    role: Research Statistician
+    start: January 2019
+    end: January 2022
+    location: Brisbane, Australia
+    description: |
+      Project 2: May 2021
+
+      In partnership with the Nuffield Department of Medicine, University of Oxford, International Severe Acute Respiratory and Emerging Infection Consortium (ISARIC). Testing and developing algorithms for diagnosing acute kidney injury and acute kidney disease, using serum creatinine levels, in a global observational study.
+
+      Publication outcomes:
+
+      1. ISARIC Clinical Characterization Group., Garcia-Gallo, E., Merson, L. et al. ISARIC-COVID-19 dataset: A Prospective, Standardized, Global Dataset of Patients Hospitalized with COVID-19. Sci Data 9, 454 (2022).
+      2. Wainstein M, MacDonald S, Fryer D, Young K, Balan V, et al. (2022) Use of an extended KDIGO definition to diagnose acute kidney injury in patients with COVID-19: A multinational study using the ISARIC–WHO clinical characterisation protocol. PLOS Medicine 19(4): e1003969.
+
+      Project 1: April 2019.
+
+      In collaboration with the University of Montreal, Canada. Exploring models for transdiagnostic clustering of digital phenotypes for predicting clinical psychiatric prognoses from passive sensing with smart-phones. Developed the R package 'studentlife' for tidy handling, navigation and exploratory data analysis of a valuable mobile-health data set. Published associated bulletin in the Journal of Open Source Software.
+    links:
+      - name: ISARIC-COVID-19 dataset publication
+        url: https://doi.org/10.1038/s41597-022-01534-9
+      - name: Acute kidney injury publication
+        url: https://doi.org/10.1371/journal.pmed.1003969
+
+  - organization: The University of Queensland
+    role: Data Science Support
+    start: August 2020
+    end: January 2021
+    location: Australia
+    description: |
+      Support / drop-in sessions for students on their capstone data science project: an open-ended project for star students to demonstrate and hone their data science stack.
+
+      Master's of Data Science Capstone Project DATA7901 and DATA7903.
+
+  - organization: Campus Consultancy
+    role: Senior Mentor, Founding Member
+    start: August 2017
+    end: January 2019
+    location: Melbourne, Australia
+    description: A network of individuals with executive leadership experience in university clubs and societies. As a Senior Mentor I was available to pass on lessons-learned from my own challenges and successes in leadership.
+
+  - organization: Australian Mathematical Sciences Institute
+    role: Summer Research Scholarship
+    start: December 2016
+    end: February 2017
+    location: Melbourne, Australia
+    description: |
+      Research paper and conference presentation + fun networking with some of Australia's brightest maths and stats students.
+
+      My project investigated the asymptotic properties of functionals of long range dependent random fields and processes.
+    links:
+      - name: Research project
+        url: http://vrs.amsi.org.au/daniel-vidali-fryer-2017/
+
+  - organization: Seastar Cruises
+    role: Rescue Diver
+    start: January 2012
+    end: December 2012
+    location: Cairns, Queensland, Australia
+    description: Providing safety and emergency response for recreational divers touring the great barrier reef.
+
+honors:
+  - name: SSA President’s Award for Leadership in Statistics
+    organization: Statistical Society of Australia
+    date: August 2022
+    description: Awarded to the 2020-2022 Branch Councils.
+
+  - name: Associate Fellow of the Higher Education Academy
+    organization: Advance HE
+    date: July 2021
+    association: La Trobe University
+    description: Internationally recognised fellowship. Demonstrates a commitment to professionalism and excellence in teaching in higher education.
+
+  - name: Future Superstar Award, Faculty of Science
+    featured: true
+    organization: The University of Queensland
+    date: March 2021
+    association: The University of Queensland
+    description: |
+      Awarded to up to two PhD students in the Faculty of Science at The University of Queensland, each year. The award description reads:
+
+      > Daniel has a strong history of volunteer and service work. Last year he organised an online nation-wide Industry Showcase event for data scientists. The event attracted over 180 attendees, including from Italy and Germany. Daniel is a national communications committee member for the non-profit Statistical Society of Australia, has engaged in youth mathematics outreach, and served two years with the State Emergency Services. Daniel is an enthusiastic teacher who employs innovative teaching strategies. During his undergraduate degree he voluntarily wrote a 300 page textbook on probability theory for undergraduates. Daniel is also an avid and community-minded programmer. He has authored a number of excellent open source software packages for public use.
+    links:
+      - name: Faculty of Science award announcement
+        url: https://science.uq.edu.au/article/2021/04/2020-faculty-science-awards-announced
+
+  - name: Vice Chancellor's Sessional Teaching Award
+    featured: true
+    organization: La Trobe University
+    date: December 2020
+    association: La Trobe University
+    description: For an approach to teaching and the support of learning that influences, motivates and inspires students to learn. Awarded to a maximum of two sessional teachers each year at La Trobe University.
+
+  - name: Highly Commended, Australian Astrostatistics Association awards
+    organization: Australian Astrostatistics Association
+    year: "2020"
+    description: For the rcosmo research software.
+
+  - name: Three Minute Thesis Competition, People's Choice Award
+    featured: true
+    organization: Faculty of Science, The University of Queensland
+    date: August 2020
+    association: The University of Queensland
+    description: "Faculty wide competition: clear, accessible and engaging communication of big, complex ideas."
+
+  - name: First prize - UQ Pitching Research Competition
+    organization: The University of Queensland
+    date: December 2019
+    association: The University of Queensland
+    description: A university wide competition among higher degree research students to produce the best 2-page written research proposal and 10 minute video presentation, pitched to an audience of academic experts. Other finalists produced excellent submissions from the School of Dentistry, Business School, School of Human Movement and Nutrition Sciences, The School of Languages and Cultures and the School of Chemical Engineering.
+    links:
+      - name: Watch my winning submission
+        url: https://youtu.be/h-m8QwLq29Y
+
+  - name: Research Training Program Scholarship
+    organization: The University of Queensland
+    date: April 2019
+    association: The University of Queensland
+    description: Competitive stipend and full tuition fees for 4 years of doctorate research in statistics and machine learning.
+
+  - name: David Myer's Medal
+    featured: true
+    organization: La Trobe University
+    date: December 2018
+    association: La Trobe University
+    description: Awarded annually to the most outstanding honours student in the college of Science, Health and Engineering at La Trobe University.
+
+  - name: The Department Prize in Fourth Year Statistics
+    organization: Department of Mathematics and Statistics La Trobe University
+    date: November 2018
+    association: La Trobe University
+    description: Awarded to the most outstanding student in fourth year statistics (honours).
+
+  - name: 4 x Pro Vice Chancellor's Commendation (2014, 2015, 2016 and 2017)
+    organization: La Trobe University
+    date: November 2017
+    association: La Trobe University
+    description: Received once per year during Bachelor of Science, including Honours year.
+
+  - name: LTSU Silver Scholarship
+    organization: La Trobe Student Union
+    date: October 2017
+    association: La Trobe University
+    description: For demonstrating active engagement and outstanding passion for mathematics and statistics, along with strong involvement in the La Trobe student community. Three silver scholarships are awarded university-wide annually. Silver is the highest grade awarded on merit alone.
+
+  - name: The Department Prize in Third Year Statistics
+    organization: Mathematics and Statistics Department, La Trobe University
+    date: November 2016
+    association: La Trobe University
+    description: Awarded to the most outstanding student in third year statistics.
+
+  - name: Professor CJ Eliezer Prize in Second Year Mathematics
+    organization: La Trobe University
+    date: November 2015
+    association: La Trobe University
+    description: Awarded to the top second-year mathematics student at La Trobe enrolled in at least 45 credit points of second-year mathematics subjects.
+
+  - name: La Trobe Award in Community Engagement
+    organization: La Trobe University
+    date: November 2014
+    association: La Trobe University
+    description: Awarded for outstanding volunteer efforts contributing to the local community.
+
+  - name: Professor Jim Morrison Prize for Chemistry 1
+    organization: La Trobe University
+    date: November 2014
+    association: La Trobe University
+    description: Awarded to the top student in the first year subject CHE1CHF, Chemistry Foundations, at La Trobe.
+
+  - name: Professor Jim Morrison Prize for Chemistry 2
+    organization: La Trobe University
+    date: November 2014
+    association: La Trobe University
+    description: Awarded to the top student in the first year subject CHE1APL, Chemistry Applications, at La Trobe.

@@ -1,5 +1,5 @@
-@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono.woff2") format("woff2"); font-display: swap; }
 @view-transition { navigation: auto; }
 
 /* Two worlds, one set of names: paper on top, phosphor underneath. */
