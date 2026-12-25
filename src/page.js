@@ -106,7 +106,7 @@ ${body}
 
   const demo = `<div data-loan hidden>
   <div class="warmup"><p class="hint"><b>Try it</b> Can you get Sam a loan?</p><div class="loan"></div></div>
-  <p class="lead warmup-note">The three SHAP values describe Sam’s original score of 50. All three are zero. Yet changing either of the first two answers changes the bank’s decision. Only the cat makes no difference.</p>
+  <p class="lead warmup-note">SHAP values are often interpreted as measures of the importance or influence of a feature on a particular prediction. In this example, all three SHAP values are zero. Yet changing either of the first two answers changes the bank’s decision. Only the cat makes no difference.</p>
   <p class="lead warmup-note">In <a href="https://doi.org/10.14264/d1371e1">my PhD thesis</a>, I showed how to construct examples like this for any number of binary variables. A model can depend on every one of them, even when their SHAP values are all zero for a particular prediction.</p>
 </div>`;
 
