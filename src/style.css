@@ -242,7 +242,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 26px; border: 1.5px
 .levers small { font-size: 0.82rem; color: var(--muted); }
 .levers [aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, var(--paper)); }
 .levers button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
-.warmup-note { margin: 26px 0 clamp(44px, 5vw, 72px); max-width: 38em; }
+.warmup-note { margin-top: 26px; max-width: 38em; }
+.warmup-note:last-child { margin-bottom: clamp(44px, 5vw, 72px); }
 @media (max-width: 960px) {
   .warmup .loan { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 14px; }
   .warmup canvas { height: clamp(180px, 53vw, 290px); }

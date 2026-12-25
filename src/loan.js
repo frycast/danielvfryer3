@@ -35,11 +35,11 @@ export function loan(root) {
   let from = [...SAM], hop = 1, shown = 50;
 
   // Stack the possible messages so the controls stay put as the verdict changes.
-  const approval = (debt) => `Approved! Dropping the ${debt} did it, though the explanation gave that zero importance. <b>It can’t tell the thing that sank Sam from a cat.</b>`;
+  const approval = (debt) => `Sam gets the loan. So, how important was the question about the ${debt}? Apparently, about as important as the one about the cat.`;
   const messages = [
-    "The AI turned Sam down. Ask it why, and the explanation gives all three facts zero importance.",
-    "Still no. The AI ignores the cat, so its zero importance was fair.",
-    "A firmer no. With nothing borrowed, the AI has no track record to go on.",
+    "Suppose Sam applies for a loan and the bank says no. Which of the following answers would you suggest Sam change? Have a go.",
+    "Well, Sam now has a cat. Unfortunately, Sam still doesn’t have the loan. Perhaps try changing one of the other answers.",
+    "Sam has neither a credit card nor a car loan, and is now considerably worse off. What happens if you put either one back?",
     approval("credit card"), approval("car loan"),
   ];
   verdict.innerHTML = messages.map(text => `<span aria-hidden="true">${text}</span>`).join("");
