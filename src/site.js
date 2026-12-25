@@ -18,7 +18,7 @@ const stage = await load("[data-hero]", () => import("./hero.js"), (m, el) => m.
 wireSwitches(() => stage?.breakNow());
 load("[data-portrait]", () => import("./portrait.js"), (m, el) => m.portrait(el));
 load("[data-shelf]", () => import("./shelf.js"), (m, el) => m.shelf(el));
-load("[data-shapley]", () => import("./shapley.js"), (m, el) => m.shapley(el));
+load("[data-loan]", () => import("./loan.js"), (m, el) => m.loan(el));
 
 // Pterodactyls walk along the furniture, but only in phosphor mode.
 let flock;

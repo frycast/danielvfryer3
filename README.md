@@ -32,7 +32,7 @@ build.mjs             the build and the preview server
 | `scene.js`, `mini-danny.svg` | The change into phosphor mode and back |
 | `portrait.js` | The photo built from samples |
 | `shelf.js` | The working models under Explore |
-| `shapley.js` | The credit demo |
+| `loan.js` | The loan game above the papers: a decision whose SHAP values are all zero |
 | `pterodactyls.js` | The pterodactyls |
 
 ## Common edits

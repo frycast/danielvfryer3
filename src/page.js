@@ -104,11 +104,9 @@ ${body}
   <ul class="shelf">${each(explore.items, (item) => `<li class="object">${item.toy ? `<div class="play" hidden>${item.hint ? `<p class="hint"><b>Try it</b> ${esc(item.hint)}</p>` : ""}<div class="toy" data-toy="${esc(item.toy)}"></div></div>` : ""}<div class="plaque"><h3><a href="${esc(item.url)}">${esc(item.title)}</a></h3><p>${esc(item.description)}</p><p class="more"><a href="${esc(item.url)}" aria-label="${esc(item.action)}: ${esc(item.title)}">${esc(item.action)}</a> <span class="muted">${esc(item.kind)}</span></p></div></li>`)}</ul>
 </section>`;
 
-  const demo = `<div class="shapley" data-shapley hidden>
-  <div class="shapley-intro"><h3>Who gets the credit?</h3><p>Five features try to predict how tall someone is. Drag them on and off the team, or tap them. The bar shows how much of the variation in height they explain together, split between them by Shapley value.</p><p class="muted">Made-up numbers, real arithmetic.</p></div>
-  <div class="zones"><div class="zone" data-zone="team"><h4>On the team</h4><div class="chips"></div></div><div class="zone" data-zone="bench"><h4>On the bench</h4><div class="chips"></div></div></div>
-  <div class="credit-row"><p><strong data-total></strong> explained</p><div class="credit-bar"></div></div>
-  <p class="verdict" data-note aria-live="polite"></p>
+  const demo = `<div data-loan hidden>
+  <div class="warmup"><p class="hint"><b>Try it</b> Get Sam the loan</p><div class="loan"></div></div>
+  <p class="lead warmup-note">That explanation came from SHAP, one of the most popular tools for explaining AI. In <a href="https://doi.org/10.14264/d1371e1">my PhD thesis</a> I showed how to build a blind spot like this one for any set of yes-or-no facts. These papers ask the bigger question: when can you trust an explanation? <span class="muted">Made-up bank, real arithmetic.</span></p>
 </div>`;
 
   function resources(p) {
