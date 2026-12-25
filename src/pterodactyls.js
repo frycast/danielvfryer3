@@ -34,7 +34,7 @@ export function createPterodactyls() {
   document.body.append(root);
   const targets = [
     ".affiliations, .toy, .paper, .job, .drawer",
-    ".portrait, .paper-figure, .block span, .zone, .detail-figure",
+    ".portrait, .paper-figure, .block span, .warmup, .detail-figure",
   ].map(selector => [...document.querySelectorAll(selector)]);
   // Only ledges on screen are ever measured.
   const onScreen = new Set();
