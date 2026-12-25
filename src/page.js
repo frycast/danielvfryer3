@@ -106,8 +106,8 @@ ${body}
 
   const demo = `<div data-loan hidden>
   <div class="warmup"><p class="hint"><b>Try it</b> Can you get Sam a loan?</p><div class="loan"></div></div>
-  <p class="lead warmup-note">You might be wondering why on earth the bank would want to know whether or not Sam has a cat. Well, I made up the bank, so I can tell you exactly what I did with this information. Nothing whatsoever. I used the other two answers to calculate Sam’s score.</p>
-  <p class="lead warmup-note">Now, suppose I hadn’t told you that. I’ve used a method called SHAP to explain Sam’s original score of 50. It’s given me an importance of zero for each of the three variables. How would you go about working out, from the three zeros, which variable I didn’t use? In <a href="https://doi.org/10.14264/d1371e1">my PhD thesis</a> I show how to construct examples of this sort for any number of yes-or-no questions.</p>
+  <p class="lead warmup-note">The three SHAP values describe Sam’s original score of 50. All three are zero. Yet changing either of the first two answers changes the bank’s decision. Only the cat makes no difference.</p>
+  <p class="lead warmup-note">This is a simplified example from <a href="https://doi.org/10.14264/d1371e1">my PhD thesis</a>. It shows why a SHAP value of zero doesn’t tell us whether the model uses a variable.</p>
 </div>`;
 
   function resources(p) {

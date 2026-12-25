@@ -25,7 +25,7 @@ function shap(x) {
 export function loan(root) {
   const box = root.querySelector(".loan");
   const why = shap(SAM);
-  box.innerHTML = `<canvas role="img" aria-label="Sam stands on one of eight blocks, one for each version of the application. Most are still hidden."></canvas><div class="readout"><p class="verdict" aria-live="polite"></p><div class="levers" role="group" aria-label="Facts about Sam">${FACTS.map((f, k) => `<button type="button"><span>${f}</span><b></b><small>Importance ${why[k]}</small></button>`).join("")}</div></div>`;
+  box.innerHTML = `<canvas role="img" aria-label="Sam stands on one of eight blocks, one for each version of the application. Most are still hidden."></canvas><div class="readout"><p class="verdict" aria-live="polite"></p><div class="levers" role="group" aria-label="Facts about Sam">${FACTS.map((f, k) => `<button type="button"><span>${f}</span><b></b><small>SHAP ${why[k]}</small></button>`).join("")}</div></div>`;
   const canvas = box.querySelector("canvas"), verdict = box.querySelector(".verdict"), buttons = [...box.querySelectorAll("button")];
   const now = [...SAM], id = (s) => s.join(""), known = { [id(SAM)]: 1 }, tall = {};
   // One block per version of Sam: card and car loan set the corner, the cat sets the island.
@@ -35,11 +35,11 @@ export function loan(root) {
   let from = [...SAM], hop = 1, shown = 50;
 
   // Stack the possible messages so the controls stay put as the verdict changes.
-  const approval = (debt) => `Sam gets the loan. So, how important was the question about the ${debt}? Apparently, about as important as the one about the cat.`;
+  const approval = (debt) => `Loan approved. Changing the answer about the ${debt} from yes to no raises Sam’s score from 50 to 90.`;
   const messages = [
-    "Suppose Sam applies for a loan and the bank says no. Which of the following answers would you suggest Sam change? Have a go.",
-    "Well, Sam now has a cat. Unfortunately, Sam still doesn’t have the loan. Perhaps try changing one of the other answers.",
-    "Sam has neither a credit card nor a car loan, and is now considerably worse off. What happens if you put either one back?",
+    "Sam scored 50 and needs 60 to get the loan. Change one answer at a time to see what affects the score.",
+    "Sam’s score is still 50. Having a cat makes no difference.",
+    "With neither a credit card nor a car loan, Sam scores 10. Try changing either answer to yes.",
     approval("credit card"), approval("car loan"),
   ];
   verdict.innerHTML = messages.map(text => `<span aria-hidden="true">${text}</span>`).join("");
